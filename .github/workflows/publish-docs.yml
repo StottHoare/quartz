@@ -1,0 +1,17 @@
+name: Publish docs
+
+# Publishes this repo's docs/ folder to docs.app.stotthoare.com.au. Does nothing in a repo with no pages.
+# How it works and how to write docs: https://github.com/StottHoare/service-docs
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**']
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    uses: StottHoare/service-docs/.github/workflows/publish.yml@main
