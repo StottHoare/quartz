@@ -1,0 +1,38 @@
+{
+  "Docs: import components": {
+    "scope": "mdx",
+    "prefix": "docs-import",
+    "description": "Import Starlight's components into an .mdx page",
+    "body": ["import { Aside, Card, CardGrid, Steps, TabItem, Tabs } from '@astrojs/starlight/components';", ""]
+  },
+  "Docs: callout": {
+    "scope": "mdx",
+    "prefix": "docs-aside",
+    "description": "A callout box",
+    "body": ["<Aside type=\"${1|note,tip,caution,danger|}\">", "$0", "</Aside>"]
+  },
+  "Docs: tabs": {
+    "scope": "mdx",
+    "prefix": "docs-tabs",
+    "description": "Content in tabs",
+    "body": ["<Tabs>", "  <TabItem label=\"${1:First}\">", "    $0", "  </TabItem>", "  <TabItem label=\"${2:Second}\">", "  </TabItem>", "</Tabs>"]
+  },
+  "Docs: steps": {
+    "scope": "mdx",
+    "prefix": "docs-steps",
+    "description": "A numbered list styled as steps",
+    "body": ["<Steps>", "", "1. $0", "", "</Steps>"]
+  },
+  "Docs: card": {
+    "scope": "mdx",
+    "prefix": "docs-card",
+    "description": "A card",
+    "body": ["<Card title=\"${1:Title}\">", "  $0", "</Card>"]
+  },
+  "Docs: link to a page": {
+    "scope": "markdown,mdx",
+    "prefix": "docs-link",
+    "description": "A link to another page in docs/, by file name so it also works on GitHub",
+    "body": ["[${1:text}](${2:page}.md)"]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "service.yml",
+  "description": "The services this repo holds, as the Services page of the DevOps App lists them. Contract: https://github.com/StottHoare/issue-register/blob/main/docs/services.md",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["services"],
+  "properties": {
+    "services": {
+      "description": "One entry for each service in the repo.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/service" }
+    }
+  },
+  "definitions": {
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type"],
+      "properties": {
+        "name": {
+          "description": "The name people call it, as the page shows it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "description": "What kind of thing it is.",
+          "enum": ["app", "api", "background", "library", "customisation", "tooling"]
+        },
+        "used-by": {
+          "description": "Who uses it: customers, staff (everyone), staff/<department>, or devops.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(customers|devops|staff|staff/[a-z][a-z-]*)$"
+          }
+        },
+        "azure-service": {
+          "description": "The Service tag on its production resource group. Leave out when nothing is deployed in Azure.",
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "description": "Only on a proof of concept, which the page hides until asked.",
+          "enum": ["poc"]
+        },
+        "uses": {
+          "description": "Outside systems it uses, where telemetry does not show them.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "exempt": {
+          "description": "Baseline checks this service is not held to. Each needs the reason, which the page shows.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "host-down-alert": { "$ref": "#/definitions/reason", "description": "Why it has no host down alert that reaches the alerts service." },
+            "http-failures-alert": { "$ref": "#/definitions/reason", "description": "Why it has no HTTP failures alert." },
+            "tests": { "$ref": "#/definitions/reason", "description": "Why its released commits carry no passing test result." },
+            "deployment": { "$ref": "#/definitions/reason", "description": "Why it has no successful deployment from main to a Production environment." },
+            "review": { "$ref": "#/definitions/reason", "description": "Why its pull requests to main are not approved by a second person." }
+          }
+        }
+      }
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 10
+    }
+  }
+}

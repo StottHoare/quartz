@@ -47,6 +47,7 @@ coverage/
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+!.vscode/*.code-snippets
 .idea/
 .DS_Store
 Thumbs.db
@@ -60,6 +61,9 @@ Thumbs.db
 *.tgz
 .eslintcache
 .stylelintcache
+
+# MCP
+.playwright-mcp
 
 # === managed by repo-sync above this line; add repo-specific entries below ===
 .DS_Store
